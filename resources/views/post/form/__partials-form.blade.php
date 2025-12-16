@@ -7,7 +7,8 @@
     @endisset
     <div>
         <label for="title">Title</label>
-        <input type="text" name="title" id="title" value="{{ $post->title }}">
+        <input type="text" name="title" id="title"
+            @isset($post) value="{{ $post->title }}"  @endisset>
 
         @error('title')
             <small>
@@ -18,7 +19,11 @@
     </div>
     <div>
         <label for="meta_description">Meta Description</label>
-        <textarea name="meta_description" id="meta_description" cols="30" rows="10">{{ $post->meta_description }}</textarea>
+        <textarea name="meta_description" id="meta_description" cols="30" rows="10">
+@isset($post)
+{{ $post->meta_description }}
+@endisset
+</textarea>
         @error('meta_description')
             <small>
                 {{ $message }}
@@ -27,7 +32,11 @@
     </div>
     <div>
         <label for="description">Description</label>
-        <textarea name="description" id="description" cols="30" rows="10">{{ $post->description }}</textarea>
+        <textarea name="description" id="description" cols="30" rows="10">
+@isset($post)
+{{ $post->description }}
+@endisset
+</textarea>
         @error('description')
             <small>
                 {{ $message }}
